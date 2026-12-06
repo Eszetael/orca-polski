@@ -2,8 +2,8 @@
 
 Nieoficjalny, społecznościowy pakiet języka polskiego (`pl`) dla [Orca IDE](https://onorca.dev), przygotowany w **Eszetael_Lab**.
 
-- **Wersja bazowa Orca:** `1.4.263`
-- **Pokrycie tłumaczenia:** `100%` (wszystkie 19 217 przetłumaczalnych kluczy UI)
+- **Wersja bazowa Orca:** `1.4.292`
+- **Pokrycie tłumaczenia:** `100%` (wszystkie 24 094 przetłumaczalnych kluczy UI; zachowana kompatybilność ze starszymi wersjami `1.4.x`)
 - **Typ wtyczki:** `data` (tylko tłumaczenia — nie uruchamia żadnego kodu i nie wymaga dodatkowych uprawnień)
 
 ---
