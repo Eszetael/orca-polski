@@ -1,0 +1,26 @@
+name: Validate Polish Language Pack
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Daily upstream compatibility check against stablyai/orca main
+    - cron: "0 7 * * *"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate against stablyai/orca main
+        run: node scripts/validate.mjs --ref main
