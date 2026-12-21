@@ -7,7 +7,7 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    # Daily upstream compatibility check against stablyai/orca main
+    # Daily upstream compatibility & catalog listing check
     - cron: "0 7 * * *"
 
 jobs:
@@ -15,12 +15,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Validate against stablyai/orca main
         run: node scripts/validate.mjs --ref main
+
+      - name: Check Orca community catalog listing status
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          node -e '
+          const url = "https://raw.githubusercontent.com/stablyai/orca-community-plugins/main/status.json";
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status} fetching status.json`);
+          const data = await res.json();
+          const entry = data.repos?.["eszetael/orca-polski"];
+          console.log("Catalog status:", JSON.stringify(entry, null, 2));
+          if (!entry) {
+            console.error("FAIL: eszetael/orca-polski missing from status.json");
+            process.exit(1);
+          }
+          if (entry.state !== "listed") {
+            console.error(`FAIL: state is "${entry.state}" (expected "listed")`);
+            process.exit(1);
+          }
+          if (entry.update?.reasons?.length) {
+            console.error(`FAIL: pending update ${entry.update.ref} has issues:`, entry.update.reasons);
+            process.exit(1);
+          }
+          console.log(`OK: listed at ${entry.ref}`);
+          '
