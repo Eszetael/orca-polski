@@ -2,6 +2,19 @@
 
 Wszystkie istotne zmiany w pakiecie `eszetael.polski` (Polski dla Orca).
 
+## [1.4.321] — 2026-12-23
+
+### Naprawiono
+- Zaktualizowano 3 klucze hooków po zmianie w `stablyai/orca@main` z listy wpisanej na sztywno na dynamiczny placeholder `{{keys}}` (wykryte przez codzienny workflow CI):
+  - `settings.groupHooks.supportedKeys`
+  - `settings.groupHooks.supportedArchiveKeys`
+  - `auto.components.settings.RepositoryHooksSection.787ca433ef`
+- Usunięto 1 nowo chroniony klucz (`settings.mcpServers.status.notChecked`), przywracając `0` ostrzeżeń `ignoredProtectedStrings` w katalogu społecznościowym.
+
+### Dodano / Zaktualizowano
+- Przetłumaczono **164** nowych kluczy UI wprowadzonych między `v1.4.317` a `v1.4.321` / `main` (m.in. sekcje paska bocznego, plik `settings.json`, usuwanie telefonów, hooki statusu na żywo agentów, automatyczne aktualizacje CLI agentów, przenoszenie paneli terminala, cel Pi i szkice czatu) — **100,00%** pokrycia.
+- Zaktualizowano **23** istniejące klucze, których treść angielska uległa zmianie od `v1.4.317`.
+
 ## [1.4.317] — 2026-12-21
 
 ### Naprawiono

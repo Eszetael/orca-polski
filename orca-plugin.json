@@ -4,8 +4,8 @@
   "execution": "data",
   "id": "polski",
   "name": "Polski",
-  "version": "1.4.317",
-  "description": "Polskie tłumaczenie interfejsu Orca, dopasowane do wersji 1.4.317 (100% pokrycia, pełna polska odmiana liczby mnogiej). Pakiet społecznościowy (Eszetael_Lab).",
+  "version": "1.4.321",
+  "description": "Polskie tłumaczenie interfejsu Orca, dopasowane do wersji 1.4.321 (100% pokrycia, pełna polska odmiana liczby mnogiej). Pakiet społecznościowy (Eszetael_Lab).",
   "author": {
     "name": "Radosław Szal (Eszetael_Lab)",
     "url": "https://github.com/Eszetael"

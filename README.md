@@ -4,9 +4,9 @@
 
 Nieoficjalny, społecznościowy pakiet języka polskiego (`pl`) dla [Orca IDE](https://onorca.dev), przygotowany w **Eszetael_Lab**.
 
-- **Wersja bazowa Orca:** `1.4.317` (z pełnym pokryciem również `stablyai/orca@main`)
-- **Pokrycie tłumaczenia:** `100%` (wszystkie **26 173** przetłumaczalnych kluczy `v1.4.317` / **26 195** na `main`; zachowana kompatybilność ze starszymi wersjami `1.4.x`)
-- **Polska liczba mnoga:** pełny zestaw 4 form CLDR (`_one`, `_few`, `_many`, `_other`) dla wszystkich **584** kluczy z licznikiem (np. *1 plik / 3 pliki / 5 plików*)
+- **Wersja bazowa Orca:** `1.4.321` (z pełnym pokryciem również `stablyai/orca@main`)
+- **Pokrycie tłumaczenia:** `100%` (wszystkie **26 244** przetłumaczalnych kluczy `v1.4.321` / **26 283** na `main`; zachowana kompatybilność ze starszymi wersjami `1.4.x`)
+- **Polska liczba mnoga:** pełny zestaw 4 form CLDR (`_one`, `_few`, `_many`, `_other`) dla wszystkich **580** kluczy z licznikiem (np. *1 plik / 3 pliki / 5 plików*)
 - **Typ wtyczki:** `data` (wyłącznie tłumaczenia — nie uruchamia żadnego kodu i nie wymaga dodatkowych uprawnień)
 - **Zgodność z katalogiem:** automatyczna walidacja CI (push, PR oraz codzienny sprawdzian wobec `stablyai/orca@main`) pod kątem reguł długości `4x`, placeholderów `{{...}}`, kluczy chronionych oraz spójności terminologii ([GLOSSARY.md](GLOSSARY.md))
 
