@@ -13,10 +13,10 @@
  *  - Translation coverage against upstream en.json
  *
  * Usage:
- *   node scripts/validate.mjs [--ref main|v1.4.317] [--upstream-dir <path>] [--strict-coverage]
+ *   node scripts/validate.mjs [--ref main|v1.4.321] [--upstream-dir <path>] [--strict-coverage] [--warn-placeholders]
  */
 
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, appendFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -41,6 +41,26 @@ function getArg(name, fallback) {
 const REF = getArg('--ref', 'main')
 const UPSTREAM_DIR = getArg('--upstream-dir', null)
 const STRICT_COVERAGE = args.includes('--strict-coverage')
+const WARN_PLACEHOLDERS = args.includes('--warn-placeholders')
+
+async function fetchWithRetry(url, attempts = 3) {
+  let lastErr
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      const res = await fetch(url)
+      if (res.ok || (res.status < 500 && res.status !== 429)) {
+        return res
+      }
+      lastErr = new Error(`Failed to fetch ${url}: HTTP ${res.status}`)
+    } catch (err) {
+      lastErr = err
+    }
+    if (attempt < attempts) {
+      await new Promise((r) => setTimeout(r, attempt * 2000))
+    }
+  }
+  throw lastErr
+}
 
 async function loadUpstreamText(localName, repoPath) {
   if (UPSTREAM_DIR) {
@@ -48,7 +68,7 @@ async function loadUpstreamText(localName, repoPath) {
     if (existsSync(p)) return readFileSync(p, 'utf8')
   }
   const url = `https://raw.githubusercontent.com/stablyai/orca/${REF}/${repoPath}`
-  const res = await fetch(url)
+  const res = await fetchWithRetry(url)
   if (!res.ok) {
     throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`)
   }
@@ -229,7 +249,12 @@ async function main() {
             const plPh = (val.match(PLACEHOLDER_RE) ?? []).sort()
             if (enPh.length !== plPh.length || enPh.some((p, i) => p !== plPh[i])) {
               placeholderViolations++
-              errors.push(`${path}: placeholder mismatch EN=${JSON.stringify(enPh)} vs PL=${JSON.stringify(plPh)}`)
+              const msg = `${path}: placeholder mismatch EN=${JSON.stringify(enPh)} vs PL=${JSON.stringify(plPh)}`
+              if (WARN_PLACEHOLDERS) {
+                warnings.push(msg)
+              } else {
+                errors.push(msg)
+              }
             }
           }
         } else if (isCatalogObject(val)) {
@@ -280,7 +305,27 @@ async function main() {
     console.log(`Length violations:        ${lengthViolations}`)
     console.log(`Newline violations:       ${newlineViolations}`)
     console.log(`Forbidden char errors:    ${charViolations}`)
-    console.log(`Placeholder mismatches:   ${placeholderViolations}`)
+    console.log(`Placeholder mismatches:   ${placeholderViolations}${WARN_PLACEHOLDERS ? ' (warning only)' : ''}`)
+
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      appendFileSync(
+        process.env.GITHUB_STEP_SUMMARY,
+        [
+          `### Validation Summary (\`${pack.locale}\` vs \`stablyai/orca@${REF}\`)`,
+          '',
+          '| Metric | Value |',
+          '| --- | --- |',
+          `| Catalog entries | ${entries} / ${MAX_ENTRIES} |`,
+          `| Coverage | ${translatedCount} / ${translatableCount} (${coverage}%) |`,
+          `| Missing translatable | ${missingKeys.length} |`,
+          `| Polish plural pairs | ${polishCompletePlurals} / ${pluralPairs} |`,
+          `| Hard catalog violations (length / newline / chars) | ${lengthViolations} / ${newlineViolations} / ${charViolations} |`,
+          `| Placeholder mismatches | ${placeholderViolations}${WARN_PLACEHOLDERS ? ' (warning only)' : ''} |`,
+          `| Protected keys (ignored by Orca) | ${ignoredProtected} |`,
+          ''
+        ].join('\n')
+      )
+    }
 
     if (STRICT_COVERAGE && missingKeys.length > 0) {
       errors.push(`Missing ${missingKeys.length} translatable keys (first 10: ${missingKeys.slice(0, 10).join(', ')})`)

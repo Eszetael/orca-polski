@@ -8,7 +8,7 @@ Nieoficjalny, społecznościowy pakiet języka polskiego (`pl`) dla [Orca IDE](h
 - **Pokrycie tłumaczenia:** `100%` (wszystkie **26 244** przetłumaczalnych kluczy `v1.4.321` / **26 283** na `main`; zachowana kompatybilność ze starszymi wersjami `1.4.x`)
 - **Polska liczba mnoga:** pełny zestaw 4 form CLDR (`_one`, `_few`, `_many`, `_other`) dla wszystkich **580** kluczy z licznikiem (np. *1 plik / 3 pliki / 5 plików*)
 - **Typ wtyczki:** `data` (wyłącznie tłumaczenia — nie uruchamia żadnego kodu i nie wymaga dodatkowych uprawnień)
-- **Zgodność z katalogiem:** automatyczna walidacja CI (push, PR oraz codzienny sprawdzian wobec `stablyai/orca@main`) pod kątem reguł długości `4x`, placeholderów `{{...}}`, kluczy chronionych oraz spójności terminologii ([GLOSSARY.md](GLOSSARY.md))
+- **Zgodność z katalogiem:** automatyczna walidacja CI (push, PR oraz codzienny sprawdzian wobec `stablyai/orca@main` i `status.json` katalogu) — alarmuje wyłącznie na realnych błędach grożących odrzuceniem wtyczki (manifest, struktura, limity długości `4x`, znaki nowej linii, znaki zakazane, status `listed`); dryf placeholderów `{{...}}` na nieopublikowanym `main` raportuje jako ostrzeżenie, natomiast lokalna walidacja przed wydaniem (`node scripts/validate.mjs --ref main --strict-coverage`) wymusza pełną zgodność placeholderów i spójność terminologii ([GLOSSARY.md](GLOSSARY.md))
 
 ---
 
