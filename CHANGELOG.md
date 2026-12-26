@@ -2,6 +2,17 @@
 
 Wszystkie istotne zmiany w pakiecie `eszetael.polski` (Polski dla Orca).
 
+## [1.4.323] — 2026-12-26
+
+### Naprawiono
+- Skrócono `activityInbox.caughtUpDetail` do 42 znaków (`„Tutaj pojawiają się powiadomienia agentów.”`) po skróceniu tekstu źródłowego na `stablyai/orca@main` do 32 znaków (twardy limit katalogu `4 × len(EN) = 128`, wykryty przez dzienny workflow CI).
+- Naprawiono **8** rozjazdów placeholderów `{{...}}` po zmianach w upstream (`{{host}}` w 3 kluczach automatyzacji, `{{name}}` w `EphemeralVmCleanupStopDialog.title`, `{{shiftShortcut}}` w `sendShortcutCopy`, usunięty `{{agent}}` w `titleLimitHit`, dodane `{{command}}` i `{{distro}}` w `wslMove.offline.refusal` oraz `automations.runFailures.wslBridgeOffline`).
+- Usunięto **6** nowo chronionych kluczy bezpieczeństwa (`settings.about.status.installBlocked`, `resourceManager.pty.endAllNamed`, `components.native-chat.pairedServerAsk.{alwaysAllow,deny,once}`, `bots.needs.pairedAskThisServer`), przywracając `0` ostrzeżeń `ignoredProtectedStrings` na `main`.
+
+### Dodano / Zaktualizowano
+- Przetłumaczono **547** nowych kluczy UI wprowadzonych między `v1.4.321` a `v1.4.323` / `main` (m.in. migracja hostów WSL, recenzje PR/MR, kontrolki emulatora iOS/Android, przepływy pracy w doku workerów, predykcja kolejnych promptów ACP, odzyskiwanie niezapisanego tekstu i wysyłanie zadań do botów) oraz dodano **48** dodatkowych form polskiej liczby mnogiej (`_few`/`_many`) dla 24 nowych par z licznikiem — **100,00%** pokrycia (`26 682 / 26 682` kluczy, `578 / 578` par liczby mnogiej).
+- Zaktualizowano **44** istniejące klucze, których treść angielska uległa zmianie od `v1.4.321`.
+
 ## [1.4.321] — 2026-12-23
 
 ### Naprawiono
